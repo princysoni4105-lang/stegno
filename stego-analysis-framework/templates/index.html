@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Image Steganalysis and Hidden Data Extraction Framework</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="logo-badge">🛡️</span>
+            <div>
+                <h1>HYBRID IMAGE STEGANALYSIS</h1>
+                <p>Hidden Data Extraction & Forensic Research Framework</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/docs" target="_blank" class="nav-btn">API Documentation</a>
+            <a href="/health" target="_blank" class="nav-btn">Health Status</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Upload Section -->
+        <section class="card upload-card">
+            <h2>Upload Suspicious Image</h2>
+            <p class="subtitle">Supports PNG, JPG, JPEG, BMP, TIFF (Max 25 MB)</p>
+            
+            <form id="uploadForm">
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" id="imageInput" accept=".png,.jpg,.jpeg,.bmp,.tiff" hidden>
+                    <div id="dropPrompt">
+                        <p class="icon">📁</p>
+                        <p><strong>Choose Image</strong> or drag and drop here</p>
+                        <span class="file-rules">SHA-256 integrity verified</span>
+                    </div>
+                    <img id="imagePreview" class="preview-img hidden" alt="Image preview">
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" id="analyzeBtn" class="btn btn-primary" disabled>
+                        ANALYZE IMAGE
+                    </button>
+                </div>
+            </form>
+
+            <div id="statusMessage" class="status-msg hidden"></div>
+        </section>
+
+        <!-- Result Overview -->
+        <section id="resultsSection" class="results-container hidden">
+            <!-- Verdict Banner -->
+            <div id="verdictBanner" class="verdict-banner">
+                <div>
+                    <span class="label">CLASSIFICATION VERDICT</span>
+                    <h3 id="verdictText">ANALYZING...</h3>
+                </div>
+                <div class="technique-box">
+                    <span class="label">POSSIBLE TECHNIQUE</span>
+                    <p id="techniqueText">NONE</p>
+                </div>
+            </div>
+
+            <!-- Image Information -->
+            <div class="card">
+                <h3>IMAGE INFORMATION</h3>
+                <table class="data-table">
+                    <tr><th>Format</th><td id="infoFormat">-</td><th>Dimensions</th><td id="infoDimensions">-</td></tr>
+                    <tr><th>Channels</th><td id="infoChannels">-</td><th>File Size</th><td id="infoSize">-</td></tr>
+                    <tr><th>SHA-256</th><td colspan="3"><code id="infoHash">-</code></td></tr>
+                </table>
+            </div>
+
+            <!-- Traditional vs CNN Analysis -->
+            <div class="grid-2">
+                <div class="card">
+                    <h3>TRADITIONAL FORENSIC ANALYSIS</h3>
+                    <p class="note">Traditional Evidence Score (Empirical Statistical Divergence)</p>
+                    <ul class="stats-list">
+                        <li><strong>LSB Anomaly Score:</strong> <span id="statLsb" class="mono">-</span></li>
+                        <li><strong>Chi-Square Goodness-of-Fit:</strong> <span id="statChi" class="mono">-</span></li>
+                        <li><strong>Adjacent Pixel Correlation:</strong> <span id="statCorr" class="mono">-</span></li>
+                        <li><strong>Average LSB Entropy:</strong> <span id="statEntropy" class="mono">-</span></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>CNN RESIDUAL CLASSIFIER</h3>
+                    <p class="note">High-pass spatial filtering + residual deep network</p>
+                    <ul class="stats-list">
+                        <li><strong>Stego Probability:</strong> <span id="cnnStego" class="mono text-danger">-</span></li>
+                        <li><strong>Cover Probability:</strong> <span id="cnnCover" class="mono text-success">-</span></li>
+                        <li><strong>Predicted Technique:</strong> <span id="cnnTech" class="mono">-</span></li>
+                        <li><strong>Engine:</strong> <span id="cnnEngine" class="mono">-</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Extraction Findings -->
+            <div class="card">
+                <h3>HIDDEN DATA EXTRACTION</h3>
+                <div id="extractionStatusBox" class="extraction-box">
+                    <p><strong>Status:</strong> <span id="extStatus" class="status-badge">-</span></p>
+                    <div id="recoveredTextContainer" class="hidden">
+                        <p><strong>Recovered Plaintext Payload:</strong></p>
+                        <pre id="recoveredText" class="mono payload-box"></pre>
+                    </div>
+                    <p id="extractionInterp" class="subtext">-</p>
+                </div>
+            </div>
+
+            <!-- Report Export Actions -->
+            <div class="report-actions">
+                <a id="btnDownloadJson" class="btn btn-secondary" target="_blank" download>DOWNLOAD JSON REPORT</a>
+                <a id="btnViewHtml" class="btn btn-primary" target="_blank">VIEW HTML FORENSIC REPORT</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hybrid Image Steganalysis and Hidden Data Extraction Framework · Cybersecurity Research Platform</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

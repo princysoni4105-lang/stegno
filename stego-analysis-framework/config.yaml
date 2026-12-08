@@ -1,0 +1,76 @@
+app:
+  name: "Hybrid Image Steganalysis and Hidden Data Extraction Framework"
+  version: "1.0.0"
+  host: "127.0.0.1"
+  port: 8000
+  debug: false
+  upload_max_size_mb: 25
+  allowed_extensions:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".bmp"
+    - ".tiff"
+  allowed_mime_types:
+    - "image/png"
+    - "image/jpeg"
+    - "image/bmp"
+    - "image/tiff"
+
+paths:
+  uploads: "uploads"
+  extracted: "extracted"
+  results: "results"
+  reports: "results/reports"
+  figures: "results/figures"
+  metrics: "results/metrics"
+  bitplanes: "results/bitplanes"
+  checkpoints: "ml/checkpoints"
+  dataset: "dataset"
+
+fusion:
+  # Tuned weights determined via cross-validation on validation dataset
+  cnn_weight: 0.70
+  traditional_weight: 0.30
+  thresholds:
+    stego_high: 0.65        # Final score >= 0.65 => LIKELY STEGO
+    cover_low: 0.40         # Final score < 0.40  => COVER
+    # 0.40 <= score < 0.65  => UNCERTAIN
+
+traditional_weights:
+  lsb_entropy_weight: 0.25
+  chi_square_weight: 0.30
+  pixel_correlation_weight: 0.20
+  bitplane_entropy_weight: 0.15
+  lsb_ratio_deviation_weight: 0.10
+
+ml:
+  architecture: "efficientnet_b0" # Lightweight and high-fidelity for steganalysis
+  num_classes: 2                # 0 = COVER, 1 = STEGO
+  techniques:
+    - "LSB"
+    - "PVD"
+    - "DCT"
+    - "FFT"
+    - "UNKNOWN"
+  image_size: 224
+  batch_size: 16
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  epochs: 25
+  early_stopping_patience: 5
+  seed: 42
+  device: "auto" # 'cuda' if available else 'cpu'
+
+extraction:
+  max_search_bytes: 1048576 # 1 MB maximum payload search buffer
+  min_text_printable_ratio: 0.85
+  supported_signatures:
+    - "PNG"
+    - "JPEG"
+    - "PDF"
+    - "ZIP"
+    - "GIF"
+    - "WAV"
+    - "MP3"
+    - "TXT"

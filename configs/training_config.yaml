@@ -1,0 +1,59 @@
+# Steganalysis CNN Training & Dataset Benchmark Configuration
+# Reproducible Research Pipeline (Seed: 2026)
+
+experiment:
+  name: "SRM_StegoNet_Controlled_LSB_Benchmark"
+  description: "Controlled LSB embedding benchmark across 0.05, 0.10, 0.20, and 0.40 bpp with SRM residual dual-head CNN"
+  random_seed: 2026
+  output_dir: "results"
+
+dataset:
+  root_dir: "dataset"
+  manifest_path: "dataset/manifests/dataset_manifest.csv"
+  originals_dir: "dataset/originals"
+  generated_dir: "dataset/generated"
+  splits_dir: "dataset/splits"
+  payloads_dir: "dataset/payloads"
+  bpp_levels:
+    - 0.05
+    - 0.10
+    - 0.20
+    - 0.40
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  crop_size: 128
+  min_resolution: 256
+  format: "PNG"
+
+model:
+  architecture: "StegoNet (SRM Filter Bank + TLU + Dual-Head)"
+  srm_filters: ["laplacian", "diff2_horizontal", "kv_5x5"]
+  tlu_clamp: 3.0
+  input_channels: 12  # 3 RGB + 9 residual maps
+  dropout: 0.40
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.0001
+  optimizer: "AdamW"
+  weight_decay: 0.0001
+  early_stopping_patience: 8
+  scheduler: "ReduceLROnPlateau"
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  loss_binary_weight: 1.0
+  loss_technique_weight: 0.40
+  device: "auto"
+
+calibration:
+  candidate_thresholds: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+  metric: "f1_score"
+
+checkpoints:
+  dir: "ml/checkpoints"
+  best_model: "ml/checkpoints/best_model.pth"
+  last_model: "ml/checkpoints/last_model.pth"
+  metadata: "ml/checkpoints/best_model_metadata.json"

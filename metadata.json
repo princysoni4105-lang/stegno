@@ -1,0 +1,6 @@
+{
+  "name": "Hybrid Image Steganalysis and Hidden Data Extraction Framework",
+  "description": "Cybersecurity research framework for steganography detection, bit-plane and statistical steganalysis, CNN fusion, technique identification, and forensic hidden-data extraction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
